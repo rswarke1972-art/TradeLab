@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradeLab - Interactive Trading Academy</title>
+  <meta name="description" content="Master financial market trading, read candlestick charts, apply technical indicators, practice risk management, and simulator trade.">
+  <link rel="stylesheet" href="index.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0c10">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <sidebar>
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <div class="brand-name">TradeLab</div>
+      </div>
+      
+      <ul class="nav-links">
+        <li class="nav-item">
+          <button class="nav-btn active" data-target="view-dashboard" id="nav-btn-dash">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            Dashboard
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-target="view-learn" id="nav-btn-learn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            Learn Modules
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-target="view-simulator" id="nav-btn-sim">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            Simulator
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-target="view-game" id="nav-btn-game">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+            Pattern Quiz
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-target="view-glossary" id="nav-btn-gloss">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            Glossary
+          </button>
+        </li>
+      </ul>
+      
+      <!-- USER LEVEL WIDGET -->
+      <div class="user-widget">
+        <div class="user-level-row">
+          <span class="user-level-title">Trader Level</span>
+          <span class="user-level-badge" id="lvl-badge">LVL 1</span>
+        </div>
+        <div class="xp-bar-container">
+          <div class="xp-bar-fill" id="xp-bar"></div>
+        </div>
+        <div class="xp-bar-text" id="xp-text">0/100 XP</div>
+      </div>
+    </sidebar>
+    
+    <!-- MAIN INTERACTIVE SCREENS -->
+    <main>
+      
+      <!-- 1. DASHBOARD VIEW -->
+      <section class="view-section" id="view-dashboard">
+        <div class="header-row">
+          <h1 class="view-title">Academy Dashboard</h1>
+          <p class="view-desc">Monitor your training progression, portfolio curve, and unlocked badges.</p>
+        </div>
+        
+        <div class="dash-grid">
+          <div class="glass-card stat-card">
+            <div class="stat-icon blue-theme">💳</div>
+            <div class="stat-info">
+              <span class="stat-label">Virtual Capital</span>
+              <span class="stat-value" id="db-balance">$10,000.00</span>
+            </div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon purple-theme">👑</div>
+            <div class="stat-info">
+              <span class="stat-label">Trader Rank</span>
+              <span class="stat-value" id="db-level">Level 1</span>
+            </div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon green-theme">📊</div>
+            <div class="stat-info">
+              <span class="stat-label">Sim Win Rate</span>
+              <span class="stat-value" id="db-winrate">0%</span>
+            </div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon gold-theme">💼</div>
+            <div class="stat-info">
+              <span class="stat-label">Total Trades</span>
+              <span class="stat-value" id="db-trades-count">0</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="dash-main-grid">
+          <div class="glass-card">
+            <h2 class="view-title" style="font-size:1.3rem; margin-bottom:12px;">Simulated Equity Curve (Recent Trades)</h2>
+            <div class="equity-chart-container" id="equity-chart">
+              <!-- Dynamically populated equity bars -->
+            </div>
+          </div>
+          <div class="glass-card">
+            <h2 class="view-title" style="font-size:1.3rem; margin-bottom:12px;">Achievements Badges</h2>
+            <div class="badge-grid" id="badge-grid">
+              <!-- Dynamically populated badges -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="glass-card" style="margin-top:24px;">
+          <h2 class="view-title" style="font-size:1.3rem; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+            Recent Transactions History
+            <button id="profile-reset-btn" class="close-btn" style="border-color:var(--color-red); color:var(--color-red);">Reset Profile</button>
+          </h2>
+          <div class="positions-table-container">
+            <table class="positions-table" id="recent-trades-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Leverage</th>
+                  <th>Entry / Exit Price</th>
+                  <th>Net PnL</th>
+                  <th>Market Scenario</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 2. LEARN SECTION VIEW -->
+      <section class="view-section" id="view-learn">
+        <div class="header-row">
+          <h1 class="view-title">Interactive Academy</h1>
+          <p class="view-desc">Complete interactive modules and prove your understanding with quick assessments.</p>
+        </div>
+        
+        <div class="learn-container">
+          <div class="lessons-sidebar" id="lessons-list-sidebar">
+            <!-- Populated dynamically -->
+          </div>
+          
+          <div class="glass-card lesson-viewer">
+            <div class="lesson-header">
+              <h2 class="lesson-title-main" id="lesson-title-text">Lesson Title</h2>
+            </div>
+            
+            <div class="lesson-body" id="lesson-body-content">
+              <!-- Populated dynamically -->
+            </div>
+            
+            <div class="interactive-sandbox-preview" id="lesson-interactive-sandbox">
+              <!-- Dynamic interactive widgets -->
+            </div>
+            
+            <div class="quiz-box" id="lesson-quiz-box">
+              <!-- Quiz structure populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 3. SIMULATOR VIEW -->
+      <section class="view-section" id="view-simulator">
+        <div class="header-row chart-header">
+          <div class="chart-title-group">
+            <h1 class="view-title">Trading Simulator</h1>
+            <select class="scenario-select" id="sim-scenario-select">
+              <option value="bull">📈 Bull Market</option>
+              <option value="bear">📉 Bear Market</option>
+              <option value="range">↔️ Range Market</option>
+              <option value="high_vol">⚡ High Volatility</option>
+              <option value="low_vol">💤 Low Volatility</option>
+              <option value="news_event">📰 News Spike Event</option>
+              <option value="flash_crash">💥 Flash Crash</option>
+            </select>
+          </div>
+          
+          <div class="price-display-wrapper">
+            <span class="sim-price up" id="sim-price-val">$100.00</span>
+            <span class="sim-change up" id="sim-price-change">+0.00%</span>
+          </div>
+          
+          <div class="chart-controls">
+            <button class="chart-control-btn active" id="sim-play-btn" title="Speed 1x">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              </svg>
+            </button>
+            <button class="chart-control-btn" id="sim-fast-btn" title="Speed 2.5x">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button class="chart-control-btn" id="sim-super-btn" title="Speed 5x">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </button>
+            <button class="chart-control-btn" id="sim-pause-btn" title="Pause">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+        <div class="sim-grid">
+          
+          <!-- Chart Visual Area -->
+          <div>
+            <div class="chart-viewport">
+              <canvas id="sim-canvas" class="chart-canvas"></canvas>
+            </div>
+            
+            <div class="sim-positions glass-card">
+              <div class="positions-header">Active Open Positions</div>
+              <div class="positions-table-container">
+                <table class="positions-table" id="active-positions-table">
+                  <thead>
+                    <tr>
+                      <th>Direction</th>
+                      <th>Size</th>
+                      <th>Leverage</th>
+                      <th>Entry Price</th>
+                      <th>Stop Loss</th>
+                      <th>Live Net PnL</th>
+                      <th>Close</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Simulator Sidebar Form -->
+          <div class="order-sidebar glass-card">
+            <div class="balance-box">
+              <span class="balance-title">Sim Balance</span>
+              <span class="balance-amount" id="sim-balance-amount">$10,000.00</span>
+            </div>
+            
+            <div class="trade-tabs">
+              <button class="trade-tab-btn active" data-mode="market">Market Order</button>
+              <button class="trade-tab-btn" data-mode="limit" style="opacity:0.5; pointer-events:none;">Limit (LVL 3)</button>
+            </div>
+            
+            <div class="order-form">
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="order-size">Trade Sizing</label>
+                  <span>Margin Collateral</span>
+                </div>
+                <div class="form-input-wrapper">
+                  <input type="number" id="order-size" value="500" min="1" max="100000" class="form-input">
+                  <span class="form-suffix">USD</span>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="order-leverage">Leverage Multiplier</label>
+                  <span class="leverage-value-display"><span id="lev-val-display">5</span>x</span>
+                </div>
+                <input type="range" id="order-leverage" min="1" max="50" value="5" class="slider-input">
+                <script>
+                  document.getElementById('order-leverage').addEventListener('input', (e) => {
+                    document.getElementById('lev-val-display').innerText = e.target.value;
+                  });
+                </script>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="order-sl">Stop Loss (SL)</label>
+                  <div class="form-input-wrapper">
+                    <input type="number" id="order-sl" placeholder="None" class="form-input" style="padding-right:8px;">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="order-tp">Take Profit (TP)</label>
+                  <div class="form-input-wrapper">
+                    <input type="number" id="order-tp" placeholder="None" class="form-input" style="padding-right:8px;">
+                  </div>
+                </div>
+              </div>
+              
+              <div style="border-top: 1px solid var(--border-light); padding-top:16px;">
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:8px;">Indicator Overlays</div>
+                <div class="form-row">
+                  <button class="close-btn active" id="toggle-sma-btn" style="border-color:var(--color-blue); color:var(--color-blue); padding:6px 0;">SMA (20)</button>
+                  <button class="close-btn" id="toggle-ema-btn" style="border-color:var(--color-purple); color:var(--color-purple); padding:6px 0;">EMA (9)</button>
+                </div>
+                <button class="close-btn active" id="toggle-rsi-btn" style="border-color:#b54cff; color:#b54cff; padding:6px 0; width:100%; margin-top:8px;">RSI Oscillator</button>
+              </div>
+              
+              <div style="border-top: 1px solid var(--border-light); padding-top:16px;">
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:8px;">Charting Analysis Tools</div>
+                <button class="close-btn" id="draw-line-btn" style="border-color:var(--text-secondary); color:var(--text-secondary); padding:8px 0; width:100%; display:flex; justify-content:center; align-items:center; gap:8px;">
+                  ✏️ Draw Horizontal Line
+                </button>
+              </div>
+              
+              <div class="order-actions">
+                <button class="order-btn buy-btn" id="buy-order-btn">
+                  <span>BUY</span>
+                  <span style="font-size:0.75rem; font-weight:normal; opacity:0.8;">Go Long</span>
+                </button>
+                <button class="order-btn sell-btn" id="sell-order-btn">
+                  <span>SELL</span>
+                  <span style="font-size:0.75rem; font-weight:normal; opacity:0.8;">Go Short</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+      <!-- 4. PATTERN GAME VIEW -->
+      <section class="view-section" id="view-game">
+        <div class="header-row">
+          <h1 class="view-title">Candlestick Pattern flashcards</h1>
+          <p class="view-desc">Identify the formation on screen and correctly categorize it as Bullish, Bearish, or Neutral.</p>
+        </div>
+        
+        <div class="game-container">
+          <div class="score-board glass-card" style="padding:12px 20px;">
+            <div style="font-size:0.9rem;">Streak: <strong style="color:var(--color-gold);" id="game-streak-display">0</strong></div>
+            <div style="font-size:0.9rem;">Score: <strong style="color:var(--color-blue);"><span id="game-score-correct">0</span>/<span id="game-score-total">0</span></strong></div>
+          </div>
+          
+          <!-- Flashing interactive card -->
+          <div class="flashcard" id="game-flashcard">
+            <div class="flashcard-inner">
+              
+              <!-- Front of Flashcard -->
+              <div class="flashcard-face flashcard-front">
+                <div class="card-pattern-draw">
+                  <canvas id="game-canvas" style="width:100%; height:100%;"></canvas>
+                </div>
+                <div style="font-size:0.85rem; color:var(--text-muted); text-align:center;">Study this pattern shape above</div>
+              </div>
+              
+              <!-- Back of Flashcard -->
+              <div class="flashcard-face flashcard-back">
+                <div class="card-pattern-name" id="card-back-name">Hammer</div>
+                <div class="card-pattern-desc" id="card-back-desc">A bullish pattern...</div>
+                <button class="level-modal-btn" id="game-next-btn" style="padding:8px 24px; font-size:0.9rem;">Next Pattern →</button>
+              </div>
+              
+            </div>
+          </div>
+          
+          <!-- Guess Buttons -->
+          <div class="game-actions">
+            <button class="game-btn bullish-opt" id="opt-bullish">
+              <span style="font-size:1.5rem;">📈</span>
+              <span>Bullish</span>
+            </button>
+            <button class="game-btn neutral-opt" id="opt-neutral">
+              <span style="font-size:1.5rem;">↔️</span>
+              <span>Neutral</span>
+            </button>
+            <button class="game-btn bearish-opt" id="opt-bearish">
+              <span style="font-size:1.5rem;">📉</span>
+              <span>Bearish</span>
+            </button>
+          </div>
+          
+          <div id="game-result-banner" class="quiz-feedback" style="width:100%;"></div>
+        </div>
+      </section>
+      
+      <!-- 5. GLOSSARY VIEW -->
+      <section class="view-section" id="view-glossary">
+        <div class="header-row">
+          <h1 class="view-title">Jargon Glossary</h1>
+          <p class="view-desc">Quickly find explanations and meanings of common technical financial market terms.</p>
+        </div>
+        
+        <div class="glossary-controls">
+          <input type="text" id="glossary-search" placeholder="Type to search terms... (e.g. leverage, support)" class="search-input">
+        </div>
+        
+        <div class="glossary-grid" id="glossary-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <div class="mobile-bottom-nav">
+    <button class="nav-btn active" data-target="view-dashboard">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+      </svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-btn" data-target="view-learn">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      </svg>
+      <span>Learn</span>
+    </button>
+    <button class="nav-btn" data-target="view-simulator">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+      </svg>
+      <span>Sim</span>
+    </button>
+    <button class="nav-btn" data-target="view-game">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+      </svg>
+      <span>Quiz</span>
+    </button>
+    <button class="nav-btn" data-target="view-glossary">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <span>Glossary</span>
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+  
+  <!-- LEVEL UP MODAL -->
+  <div class="level-modal" id="level-modal">
+    <div class="level-modal-content">
+      <div class="level-crown">👑</div>
+      <div class="level-modal-title">Level Up!</div>
+      <div class="level-modal-subtitle">You reached Level <span id="level-modal-value">2</span></div>
+      <p style="color:var(--text-muted); margin-bottom:24px;" id="level-modal-title-text">You are now a Market Analyst!</p>
+      <button class="level-modal-btn" id="level-modal-close-btn">Awesome!</button>
+    </div>
+  </div>
+  
+  <script src="js/lessons.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
