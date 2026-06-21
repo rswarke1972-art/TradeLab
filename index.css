@@ -284,11 +284,19 @@ main {
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
+  /* Prevent horizontal overflow */
+  overflow-x: hidden;
+}
+
+@media (max-width: 900px) {
+  main {
+    padding: 20px;
+  }
 }
 
 @media (max-width: 600px) {
   main {
-    padding: 16px;
+    padding: 12px;
   }
 }
 
@@ -325,9 +333,21 @@ main {
   margin-bottom: 6px;
 }
 
+@media (max-width: 600px) {
+  .view-title {
+    font-size: 1.5rem;
+  }
+}
+
 .view-desc {
   font-size: 1rem;
   color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .view-desc {
+    font-size: 0.88rem;
+  }
 }
 
 .glass-card {
@@ -343,9 +363,16 @@ main {
 /* ------------------- DASHBOARD VIEW ------------------- */
 .dash-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
   margin-bottom: 24px;
+}
+
+@media (max-width: 600px) {
+  .dash-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
 }
 
 .stat-card {
@@ -378,6 +405,25 @@ main {
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .stat-value {
+    font-size: 1.1rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+  }
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    border-radius: 8px;
+  }
+  .stat-card {
+    gap: 10px;
+    padding: 14px;
+  }
 }
 
 .blue-theme {
@@ -602,6 +648,12 @@ main {
   font-size: 1.8rem;
   font-weight: 700;
   margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+  .lesson-title-main {
+    font-size: 1.3rem;
+  }
 }
 
 .lesson-body {
@@ -856,12 +908,29 @@ main {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .price-display-wrapper {
+    align-self: flex-start;
+  }
+  .chart-controls {
+    align-self: flex-start;
+  }
 }
 
 .chart-title-group {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 .scenario-select {
@@ -890,6 +959,12 @@ main {
   font-size: 1.8rem;
   font-weight: 700;
   transition: color 0.15s ease;
+}
+
+@media (max-width: 600px) {
+  .sim-price {
+    font-size: 1.3rem;
+  }
 }
 
 .sim-price.up {
@@ -954,6 +1029,12 @@ main {
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border-light);
+}
+
+@media (max-width: 600px) {
+  .chart-viewport {
+    height: 240px;
+  }
 }
 
 .chart-canvas {
@@ -1272,6 +1353,16 @@ main {
   cursor: pointer;
 }
 
+@media (max-width: 600px) {
+  .flashcard {
+    height: 280px;
+  }
+  .game-container {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
 .flashcard-inner {
   position: relative;
   width: 100%;
@@ -1408,8 +1499,18 @@ main {
 
 .glossary-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .glossary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .search-input {
+    max-width: 100%;
+  }
 }
 
 .glossary-card {
@@ -1449,6 +1550,20 @@ main {
   flex-direction: column;
   gap: 10px;
   z-index: 1000;
+  max-width: calc(100vw - 32px);
+}
+
+@media (max-width: 600px) {
+  .toast-container {
+    bottom: 80px;
+    right: 12px;
+    left: 12px;
+  }
+  .toast {
+    min-width: unset;
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 .toast {
@@ -1605,6 +1720,12 @@ main {
   /* Prevent body text getting covered by fixed bottom navigation */
   body {
     padding-bottom: 74px;
+  }
+
+  /* Contain cards and panels within screen width */
+  .glass-card, .lesson-card-item, .glossary-card {
+    min-width: 0;
+    word-break: break-word;
   }
   
   /* Hide sidebar links and keep only the header (brand logo and XP bar) */
