@@ -1166,10 +1166,62 @@ window.addEventListener('DOMContentLoaded', () => {
     resetBtn.addEventListener('click', resetState);
   }
   
-  // Register Service Worker for PWA
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js')
-      .then(() => console.log('Service Worker Registered'))
-      .catch(err => console.log('Service Worker failed: ', err));
+  // Register Service Worker and PWA Install
+  initTradePwa();
+});
+
+// ==========================================================================
+// PWA REGISTRATION & INSTALLATION HANDLER (CONJECTURA STYLE)
+// ==========================================================================
+let deferredTradePrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredTradePrompt = e;
+  const pwaInstallBtn = document.getElementById('pwa-install-btn');
+  if (pwaInstallBtn) {
+    pwaInstallBtn.classList.remove('hide');
+  }
+  if (window.location.search.includes('install=true') || window.location.hash.includes('install')) {
+    deferredTradePrompt.prompt();
   }
 });
+
+window.addEventListener('appinstalled', () => {
+  deferredTradePrompt = null;
+  const pwaInstallBtn = document.getElementById('pwa-install-btn');
+  if (pwaInstallBtn) {
+    pwaInstallBtn.classList.add('hide');
+  }
+  console.log('TradeLab PWA installed successfully');
+});
+
+function initTradePwa() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('TradeLab Service Worker registered:', reg.scope))
+        .catch(err => console.log('TradeLab Service Worker registration failed:', err));
+    });
+  }
+
+  const pwaInstallBtn = document.getElementById('pwa-install-btn');
+  if (pwaInstallBtn) {
+    if (deferredTradePrompt) {
+      pwaInstallBtn.classList.remove('hide');
+    }
+    pwaInstallBtn.addEventListener('click', () => {
+      if (deferredTradePrompt) {
+        deferredTradePrompt.prompt();
+        deferredTradePrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('User accepted the TradeLab PWA install prompt');
+          }
+          deferredTradePrompt = null;
+          pwaInstallBtn.classList.add('hide');
+        });
+      }
+    });
+  }
+}
+
